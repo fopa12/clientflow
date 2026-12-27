@@ -64,6 +64,8 @@ class OrderIn(BaseModel):
 # ---------- Signature ----------
 
 def secret_for(source: Source) -> str | None:
+    if settings.demo_mode:
+        return None  # la démo ne reçoit aucun achat réel
     return {Source.KAMERSHOES: settings.kamershoes_webhook_secret,
             Source.STOCKMASTER: settings.stockmaster_webhook_secret}.get(source)
 

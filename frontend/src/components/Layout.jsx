@@ -16,7 +16,7 @@ export function LangSwitch() {
 }
 
 export default function Layout() {
-  const { user, logout, isManager } = useAuth();
+  const { user, logout, isManager, config } = useAuth();
   const { t } = useLang();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -34,6 +34,9 @@ export default function Layout() {
   return (
     <>
       <a className="skip" href="#content">{t("Aller au contenu", "Skip to content")}</a>
+      {config.demo && (
+        <p className="demo-bar">{t("Démo : données fictives, remises à zéro chaque nuit.", "Demo: made-up data, reset every night.")} <a href="https://github.com/fopa12/clientflow" target="_blank" rel="noreferrer">{t("Voir le code sur GitHub", "See the code on GitHub")}</a></p>
+      )}
       <header className="topbar">
         <NavLink to="/" className="brand"><img src="/logo.png" alt="" /><span>ClientFlow</span></NavLink>
         <button type="button" className="quiet menu" aria-expanded={open} onClick={() => setOpen(!open)}>{t("Menu", "Menu")}</button>

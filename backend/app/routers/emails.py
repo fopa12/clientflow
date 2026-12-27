@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.database import get_session
+from app.demo import reset
 from app.deps import get_current_user, require_roles
 from app.models import (
     AutomationRule, Consent, Contact, EmailStatus, EmailTemplate, Role, ScheduledEmail, Trigger, User,
@@ -204,7 +205,7 @@ async def _load_out(session: AsyncSession, *where, limit=None, offset=None) -> l
 @router.get("/status")
 async def sending_status(_: User = Depends(can_manage)):
     problem = mail_problem()
-    return {"mode": settings.email_mode, "ready": problem is None, "problem": problem}
+    return {"mode": "demo" if settings.demo_mode else settings.email_mode, "ready": problem is None, "problem": problem}
 
 
 @router.get("/queue", response_model=EmailPage)
@@ -245,7 +246,9 @@ async def run_daily(authorization: str = Header(""), session: AsyncSession = Dep
     """Appelée chaque jour par l'hébergeur, avec « Authorization: Bearer CRON_SECRET »."""
     if not settings.cron_secret or not hmac.compare_digest(authorization.encode(), f"Bearer {settings.cron_secret}".encode()):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Non autorisé")
-    if settings.email_mode == "off":  # rien à faire : ce n'est pas une panne
+    if settings.demo_mode:
+        await reset()
+    if settings.demo_mode or settings.email_mode == "off":  # rien à faire : ce n'est pas une panne
         return RunResult(planned=0, sent=0, cancelled=0, postponed=0, failed=0)
     return await _run(session)
 

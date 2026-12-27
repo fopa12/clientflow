@@ -9,6 +9,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(Boolean(getToken()));
   const [expired, setExpired] = useState(false);
+  const [config, setConfig] = useState({ demo: false });
+
+  // Démo publique ? (lu sans connexion)
+  useEffect(() => { api("/config").then(setConfig).catch(() => {}); }, []);
 
   const logout = useCallback(() => {
     clearToken();
@@ -38,7 +42,7 @@ export function AuthProvider({ children }) {
   };
 
   const isManager = user?.role === "admin" || user?.role === "manager";
-  return <AuthContext.Provider value={{ user, loading, expired, login, logout, isManager }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, expired, login, logout, isManager, config }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

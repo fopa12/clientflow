@@ -44,6 +44,9 @@ class Settings(BaseSettings):
     # Pooler de connexions (Supabase / Neon en ligne). Vide = détection automatique.
     db_pooler: bool | None = None
 
+    # Démo publique : données fictives remises à zéro chaque nuit, aucun e-mail, aucun achat réel
+    demo_mode: bool = False
+
     allowed_origins: str = ""  # adresses d'interfaces autorisées en plus (séparées par des virgules)
     business_timezone: str = "America/Winnipeg"
 

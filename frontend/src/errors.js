@@ -23,6 +23,7 @@ const EN = {
   "Seul un gérant peut confier une tâche à quelqu'un d'autre": "Only a manager can assign a task to someone else.",
   "Utilisateur introuvable ou désactivé": "This user does not exist or is disabled.",
   "Modèle introuvable": "Template not found.",
+  "Désactivé dans la démo : les comptes sont partagés par tous les visiteurs": "Disabled in the demo: accounts are shared by all visitors.",
   "Règle introuvable": "Follow-up not found.",
   "Un modèle porte déjà ce nom": "A template already has this name.",
   "Une règle porte déjà ce nom": "A follow-up already has this name.",

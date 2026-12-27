@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import settings
 from app.database import get_session
 from app.deps import require_roles
 from app.models import Contact, IntegrationEvent, Role, Source, User
@@ -79,7 +80,7 @@ async def links_status(_: User = Depends(can_manage), session: AsyncSession = De
     for source in (Source.KAMERSHOES, Source.STOCKMASTER):
         mine = [r for r in rows if r[0] == source]
         out[source.value] = {
-            "configured": bool(secret_for(source)),
+            "configured": settings.demo_mode or bool(secret_for(source)),
             "counts": {state: count for _, state, count, _ in mine},
             "last_event_at": max((last for *_, last in mine), default=None),
         }

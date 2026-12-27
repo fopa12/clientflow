@@ -28,6 +28,8 @@ async def check_not_blocked(session: AsyncSession, email: str, ip: str) -> None:
         (LoginAttempt.email, email, settings.login_max_failures),
         (LoginAttempt.ip, ip, settings.login_max_failures_ip),
     ):
+        if settings.demo_mode and column is LoginAttempt.email:
+            continue  # comptes partagés : un visiteur ne doit pas pouvoir bloquer tous les autres
         count, oldest = (await session.execute(
             select(func.count(LoginAttempt.id), func.min(LoginAttempt.created_at))
             .where(column == value, LoginAttempt.created_at >= since)

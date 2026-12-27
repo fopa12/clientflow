@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
+from app.demo import forbid_in_demo
 from app.deps import get_current_user, require_roles
 from app.models import Role, User
 from app.security import DUMMY_HASH, create_access_token, hash_password, password_problem, verify_password
@@ -100,7 +101,7 @@ async def me(user: User = Depends(get_current_user)):
     return user
 
 
-@router.post("/auth/me/password", response_model=Token)
+@router.post("/auth/me/password", response_model=Token, dependencies=[Depends(forbid_in_demo)])
 async def change_my_password(
     data: PasswordChange,
     user: User = Depends(get_current_user),
@@ -133,7 +134,8 @@ async def team(
     return (await session.scalars(select(User).where(User.is_active).order_by(User.full_name))).all()
 
 
-@router.post("/users", response_model=UserOut, status_code=status.HTTP_201_CREATED)
+@router.post("/users", response_model=UserOut, status_code=status.HTTP_201_CREATED,
+             dependencies=[Depends(forbid_in_demo)])
 async def create_user(
     data: UserCreate,
     _: User = Depends(require_roles(Role.ADMIN)),
@@ -152,7 +154,7 @@ async def create_user(
     return user
 
 
-@router.patch("/users/{user_id}", response_model=UserOut)
+@router.patch("/users/{user_id}", response_model=UserOut, dependencies=[Depends(forbid_in_demo)])
 async def update_user(
     user_id: int,
     data: UserUpdate,

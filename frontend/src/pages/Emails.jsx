@@ -32,7 +32,8 @@ export default function Emails() {
 function SendingState({ status }) {
   const { t } = useLang();
   let text;
-  if (status.mode === "off") text = t("L'envoi est désactivé : tu peux tout préparer, rien ne partira.", "Sending is off: prepare everything you need, nothing will be sent.");
+  if (status.mode === "demo") text = t("Démo : l'envoi est simulé, aucun e-mail ne part.", "Demo: sending is simulated, no emails leave.");
+  else if (status.mode === "off") text = t("L'envoi est désactivé : tu peux tout préparer, rien ne partira.", "Sending is off: prepare everything you need, nothing will be sent.");
   else if (status.mode === "folder") text = t("Mode essai : les e-mails sont écrits dans le dossier outbox de ce PC, aucun client ne les reçoit.", "Test mode: emails are written to this computer's outbox folder, no customer receives them.");
   else if (!status.ready) text = t(`Il manque des réglages pour envoyer. ${status.problem}`, `Some settings are missing. ${status.problem}`);
   else text = t("L'envoi est activé : les clients reçoivent ces e-mails.", "Sending is on: customers receive these emails.");

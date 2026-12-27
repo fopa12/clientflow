@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/fopa12/clientflow/actions/workflows/ci.yml/badge.svg)](https://github.com/fopa12/clientflow/actions/workflows/ci.yml)
 
+**[Essayer la démo / Try the demo](https://kamershoes-clientflow-demo.vercel.app)** : un clic, sans inscription / one click, no sign-up.
+
+![Écran Aujourd'hui](docs/screenshots/aujourdhui.png)
+
 **FR.** CRM bilingue de Kamershoes Canada, une marque de maroquinerie faite à la main à Douala et expédiée depuis Winnipeg. Chaque achat de la boutique en ligne ou du magasin crée ou complète la fiche du client, et l'équipe voit chaque jour ce qu'il reste à faire.
 
 **EN.** Bilingual CRM for Kamershoes Canada, a leather goods brand handmade in Douala and shipped from Winnipeg. Every purchase, online or in store, creates or updates a customer record, and the team sees what to do next each day.
@@ -32,9 +36,33 @@ Les messages sont signés (HMAC-SHA256), horodatés et traités une seule fois. 
 | Consentement daté et désabonnement en un clic (LCAP) | Dated consent and one-click unsubscribe (CASL) |
 | Rôles vérifiés côté serveur, blocage après 5 échecs | Server-side roles, lockout after 5 failed sign-ins |
 
+## En images / Screenshots
+
+| Fiche client / Customer record | Ventes en cours / Deals |
+|---|---|
+| ![Fiche client](docs/screenshots/fiche.png) | ![Deals](docs/screenshots/deals-en.png) |
+| **Relances / Follow-ups** | **Achats reçus / Incoming purchases** |
+| ![Follow-ups](docs/screenshots/follow-ups-en.png) | ![Purchases](docs/screenshots/purchases-en.png) |
+
+## Choix techniques / Engineering decisions
+
+- **Un achat reçu dix fois ne compte qu'une fois.** Contrainte unique et verrou en base, avec un test qui envoie la même commande cinq fois en même temps. / *A purchase received ten times counts once: unique constraint and row lock, with a test sending the same order five times at once.*
+- **Mieux vaut un e-mail perdu qu'un e-mail en double.** Il est marqué « envoyé » avant de partir. / *Better a lost email than a duplicate: it is marked as sent before it leaves.*
+- **Le consentement est vérifié deux fois**, à la planification puis juste avant l'envoi. / *Consent is checked twice, when planning and right before sending.*
+- **Une panne du CRM ne bloque jamais une vente** dans la boutique ou le magasin. / *A CRM outage never blocks a sale.*
+- **Changer de mot de passe ferme les autres sessions**, sans table de sessions. / *Changing a password closes other sessions, without a session table.*
+- **La démo refuse une base qui contient un vrai compte.** / *The demo refuses to touch a database holding a real account.*
+
+## En ligne / Hosting
+
+| | Interface | API | Base / Database |
+|---|---|---|---|
+| Production | Vercel | Vercel | Neon |
+| Démo | Vercel | Vercel, remise à zéro chaque nuit / nightly reset | Neon, base séparée / separate database |
+
 ## Technologies
 
-FastAPI, SQLAlchemy 2 (async), PostgreSQL, Alembic, pytest, React 19, Vite, GitHub Actions.
+FastAPI, SQLAlchemy 2 (async), PostgreSQL, Alembic, pytest (141 tests), React 19, Vite, GitHub Actions, Vercel, Neon.
 
 ## Lancer le projet / Run it locally
 

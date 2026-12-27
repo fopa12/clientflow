@@ -26,6 +26,8 @@ def unknown_variables(*texts: str) -> list[str]:
 
 def mail_problem() -> str | None:
     """Ce qui manque pour envoyer, ou None si tout est prêt."""
+    if settings.demo_mode:
+        return None  # la démo simule l'envoi
     if settings.email_mode == "off":
         return "L'envoi d'e-mails est désactivé (EMAIL_MODE=off)"
     if settings.email_mode == "smtp":
@@ -93,6 +95,8 @@ class Mailer:
         self._smtp: smtplib.SMTP | None = None
 
     def send(self, message: EmailMessage) -> None:
+        if settings.demo_mode:
+            return  # jamais de vrai envoi depuis la démo, quels que soient les autres réglages
         if settings.email_mode == "folder":
             self._write(message)
             return

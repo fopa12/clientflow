@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.database import get_session
-from app.routers import auth, companies, contacts, deals, emails, integrations, tasks
+from app.routers import auth, companies, contacts, deals, emails, integrations, public_config, tasks
 
 app = FastAPI(
     title="ClientFlow API",
@@ -21,6 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(public_config.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(contacts.router, prefix="/api")
 app.include_router(companies.router, prefix="/api")
