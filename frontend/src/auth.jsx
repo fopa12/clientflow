@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { api, clearToken, getToken, LANG_KEY, setToken } from "./api";
+import { api, API_BASE, clearToken, getToken, LANG_KEY, setToken } from "./api";
 import { useLang } from "./lang";
 
 const AuthContext = createContext(null);
@@ -9,10 +9,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(Boolean(getToken()));
   const [expired, setExpired] = useState(false);
-  const [config, setConfig] = useState({ demo: false });
+  const [config, setConfig] = useState({ demo: false, waiting: Boolean(API_BASE) }); // API_BASE : seulement dans la démo
 
   // Démo publique ? (lu sans connexion)
-  useEffect(() => { api("/config").then(setConfig).catch(() => {}); }, []);
+  useEffect(() => { api("/config").then(setConfig).catch(() => setConfig({ demo: false })); }, []);
 
   const logout = useCallback(() => {
     clearToken();
@@ -36,7 +36,7 @@ export function AuthProvider({ children }) {
     const { access_token } = await api("/auth/login", { method: "POST", form: { username: email, password } });
     setToken(access_token);
     const me = await api("/auth/me");
-    if (!chosen) setLang(me.language === "en" ? "en" : "fr"); // sauf si la personne a déjà choisi sur cet appareil
+    if (!chosen && !config.demo) setLang(me.language === "en" ? "en" : "fr"); // la démo garde la langue du visiteur
     setExpired(false);
     setUser(me);
   };

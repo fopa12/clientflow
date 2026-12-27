@@ -18,6 +18,7 @@ export default function Login() {
         <form onSubmit={(e) => { e.preventDefault(); run(() => login(email, password)); }}>
           <h1>ClientFlow</h1>
           <p className="lead">{t("Les clients de Kamershoes Canada, et ce qu'il reste à faire pour chacun.", "Kamershoes Canada's customers, and what to do next for each one.")}</p>
+          {config.waiting && <p className="demo-login" aria-busy="true">{t("La démo se prépare, quelques secondes…", "Getting the demo ready, a few seconds…")}</p>}
           {config.demo && (
             <div className="demo-login">
               <p><strong>{t("Essaie la démo en un clic", "Try the demo in one click")}</strong></p>
