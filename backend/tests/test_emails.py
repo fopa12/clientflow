@@ -286,6 +286,13 @@ async def test_cron_needs_its_secret(client, outbox):
     assert r.status_code == 200 and r.json()["sent"] == 0
 
 
+async def test_cron_is_quiet_when_emails_are_off(client, rule):
+    await rule()
+    await person(bought=8)
+    r = await client.get("/api/emails/cron", headers={"Authorization": f"Bearer {settings.cron_secret}"})
+    assert r.status_code == 200 and r.json()["planned"] == 0
+
+
 async def test_cancel_a_queued_email(client, auth, rule):
     await rule()
     await person(bought=8)

@@ -1,9 +1,14 @@
 import os
+import zoneinfo
 from pathlib import Path
 from typing import Literal
 
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Fuseaux horaires : toujours ceux du paquet « tzdata » (requirements.txt), jamais ceux de l'hébergeur,
+# qui peuvent ignorer que le Manitoba ne change plus d'heure depuis novembre 2026.
+zoneinfo.reset_tzpath(to=[])
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent  # dossier backend, où qu'on lance l'application
 

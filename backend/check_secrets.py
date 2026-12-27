@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-FORBIDDEN = re.compile(r"(^|/)(\.env(?!\.example$)[^/]*|[^/]+\.env|\.history|venv|node_modules|outbox|__pycache__|\.vercel)(/|$)")
+FORBIDDEN = re.compile(r"(^|/)(\.env(?!\.example$)[^/]*|[^/]+\.env|\.history|venv|node_modules|outbox|production\.[^/]+|__pycache__|\.vercel)(/|$)")
 SENSITIVE = ("SECRET", "PASSWORD", "TOKEN", "KEY")
 
 

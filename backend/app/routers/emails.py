@@ -245,6 +245,8 @@ async def run_daily(authorization: str = Header(""), session: AsyncSession = Dep
     """Appelée chaque jour par l'hébergeur, avec « Authorization: Bearer CRON_SECRET »."""
     if not settings.cron_secret or not hmac.compare_digest(authorization.encode(), f"Bearer {settings.cron_secret}".encode()):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Non autorisé")
+    if settings.email_mode == "off":  # rien à faire : ce n'est pas une panne
+        return RunResult(planned=0, sent=0, cancelled=0, postponed=0, failed=0)
     return await _run(session)
 
 

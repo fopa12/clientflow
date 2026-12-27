@@ -7,6 +7,9 @@
 # Historique local de VS Code (contient des copies du .env)
 .history/
 
+# Fichiers de mise en ligne (secrets)
+production.*
+
 # E-mails d'essai (noms et adresses de clients)
 outbox/
 
