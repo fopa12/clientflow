@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     kamershoes_webhook_secret: str | None = None   # Kamershoes -> ClientFlow
     stockmaster_webhook_secret: str | None = None  # StockMaster -> ClientFlow
 
+    # DataVision (analyse) : export en lecture seule, sans nom ni e-mail (vide = fermé).
+    datavision_secret: str | None = None      # IDENTIQUE à CLIENTFLOW_SECRET côté DataVision
+    customer_key_secret: str | None = None    # anonymise les clients ; IDENTIQUE dans StockMaster, jamais donné à DataVision
+
     # E-mails. off = rien ne part ; folder = fichiers dans le dossier outbox (essais sur ce PC) ; smtp = vrais envois
     email_mode: Literal["off", "folder", "smtp"] = "off"
     smtp_host: str = "smtp.gmail.com"
